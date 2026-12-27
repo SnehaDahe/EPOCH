@@ -1,0 +1,46 @@
+EPOCH - TECHNOLOGY STACK
+
+1. HARDWARE
+- Microcontroller: STM32F446RE
+- Current Sensor: INA180A1
+- Current Shunt: 0.1 Ohm
+- Voltage Sensing: Resistor Divider
+- Temperature Sensor: 10k NTC
+- Switching: N-Channel MOSFET
+- Hardware Protection: Comparator Circuit
+
+2. FIRMWARE
+- Language: Embedded C
+- IDE: STM32CubeIDE
+- Libraries: STM32 HAL
+- Peripherals: ADC, GPIO, TIM, USART2
+- Communication: UART
+
+3. CIRCUIT DESIGN AND SIMULATION
+- Circuit Simulation: LTspice
+- PCB Design: KiCad
+- Schematic Design: KiCad
+
+4. PC DASHBOARD
+- Language: Python 3.11
+- GUI Framework: PySide6
+- Data Visualization: Matplotlib
+- Data Logging: CSV
+- Communication: PySerial
+
+5. DEVELOPMENT AND DOCUMENTATION
+- Code Editor: VS Code
+- Version Control: Git
+- Repository: GitHub
+- Documentation: Markdown
+- Block Diagrams: draw.io
+
+6. SYSTEM ARCHITECTURE
+- Variable DC Power Supply
+- Voltage and Current Monitoring
+- Temperature Monitoring
+- STM32-Based Processing
+- MOSFET-Based Load Switching
+- Independent Hardware Overcurrent Protection
+- UART-Based PC Monitoring Dashboard
+
