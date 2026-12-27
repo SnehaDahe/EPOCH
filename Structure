@@ -1,0 +1,151 @@
+----Electrical Architecture----
+                    VARIABLE DC POWER SUPPLY
+                              |
+              +---------------+---------------+
+              |                               |
+              |                               |
+       INPUT VOLTAGE SENSING              LOAD CIRCUIT
+              |                               |
+        Voltage Divider                       |
+              |                               |
+              v                               |
+       STM32 ADC INPUT                        |
+                                              |
+                                      ELECTRONIC LOAD
+                                              |
+                                              v
+                                      CURRENT SHUNT
+                                              |
+                              +---------------+---------------+
+                              |                               |
+                              v                               v
+                       INA180 CURRENT                    HARDWARE
+                       SENSE AMPLIFIER                   COMPARATOR
+                              |                               |
+                              v                               v
+                       STM32 ADC INPUT                GATE SHUTDOWN
+                                                              |
+                                                              v
+                                                        MOSFET GATE
+                                                              |
+                                                              v
+                                                        N-MOSFET
+                                                              |
+                                                              v
+                                                        SYSTEM GND
+
+
+       ADDITIONAL MONITORING INPUTS
+       ----------------------------
+
+       LOAD RETURN NODE
+              |
+        Voltage Divider
+              |
+              v
+         STM32 ADC INPUT
+
+       NTC TEMPERATURE SENSOR
+              |
+        Voltage Divider
+              |
+              v
+         STM32 ADC INPUT
+
+
+       STM32 MICROCONTROLLER (STM32F446RE)
+       -----------------------------------
+
+       ADC:
+         - Input voltage measurement
+         - Load return voltage measurement
+         - Load current measurement
+         - Temperature measurement
+
+       GPIO OUTPUT:
+         - MOSFET enable/control
+
+       GPIO INPUT:
+         - Hardware fault status
+
+       TIMER:
+         - Periodic sensor sampling
+
+       USART2:
+         - UART telemetry and diagnostics
+
+       SOFTWARE FUNCTIONS:
+         - Sensor data acquisition
+         - Signal filtering
+         - Voltage/current/temperature monitoring
+         - Fault detection
+         - Load switching control
+         - Fault logging
+         - Recovery management
+
+       UART
+         |
+         v
+       PC DASHBOARD
+         |
+         - Live voltage readings
+         - Load current
+         - Temperature
+         - Power calculation
+         - System status
+         - Fault alerts
+         - Fault history
+
+
+----Power Path----
+
+  DC SUPPLY (+)
+     |
+     v
+   LOAD (+)
+   LOAD (-)
+     |
+     v
+ CURRENT SHUNT
+     |
+     v
+ N-MOSFET DRAIN
+ N-MOSFET SOURCE
+     |
+     v
+ SYSTEM GND
+
+DC SUPPLY (-) ---------------- SYSTEM GND
+
+
+
+                  SENSOR READINGS
+                        |
+                        v
+                 STM32 CONTROLLER
+                        |
+                 Fault Evaluation
+                        |
+              +---------+---------+
+              |                   |
+           NORMAL               FAULT
+              |                   |
+         MOSFET ON           MOSFET OFF
+                                  |
+                            Fault Logging
+                                  |
+                            Recovery Check
+
+
+----INDEPENDENT HARDWARE PROTECTION----
+
+Current Shunt
+     |
+     v
+Hardware Comparator
+     |
+     v
+MOSFET Gate Shutdown
+
+This path shuts down the MOSFET without waiting
+for the STM32 firmware.
